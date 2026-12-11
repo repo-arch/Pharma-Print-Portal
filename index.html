@@ -84,6 +84,38 @@
 #ppa #ppa-dataset-controls>input{flex:1 1 200px;width:auto;min-width:180px;max-width:none;height:36px;min-height:36px;padding:6px 10px;font-size:13px}
 #ppa #ppa-dataset-controls>.actions button{height:36px;min-height:36px;padding:6px 10px;white-space:nowrap}
 @media(max-width:540px){#ppa #ppa-dataset-controls>.actions{flex:1 1 100%}#ppa #ppa-dataset-controls>.actions button{height:auto;white-space:normal}#ppa #ppa-dataset-controls>.viewer-filters{flex:1 1 100%}#ppa #ppa-dataset-controls .viewer-company-picker,#ppa #ppa-dataset-controls .viewer-filters select{flex:1 1 0;width:0;min-width:0}#ppa #ppa-dataset-controls .viewer-company-picker summary{white-space:normal;font-size:12px}#ppa #ppa-dataset-controls>input{flex:1 1 100%}}
+
+/* Report permission editor — scoped layout */
+#ppa .dialog:has(.permission-editor){width:min(820px,100%);padding:20px;max-height:92dvh}
+#ppa .dialog:has(.permission-editor) h2{font-size:20px;line-height:1.3;margin:0 40px 5px 0}
+#ppa .dialog:has(.permission-editor) #ppa-modal-hint{margin:0 0 15px;font-size:12px}
+#ppa .permission-editor{display:grid;gap:9px;color:#17243b;font-size:13px}
+#ppa .permission-editor h3{font-size:14px;margin:4px 0!important;font-weight:700;color:#17243b}
+#ppa .permission-note{font-size:12px;color:#475569;line-height:1.5;margin:0!important}
+#ppa .permission-report-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin-bottom:6px}
+#ppa .permission-report-option{display:flex;align-items:center;gap:9px;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin:0;cursor:pointer;font-size:13px;line-height:1.4;background:white}
+#ppa .permission-report-option:has(input:checked){background:#edf3ff;border-color:#7294d7;color:#163e90}
+#ppa .permission-editor input[type=checkbox]{width:16px;height:16px;margin:0;flex:none}
+#ppa .permission-report-cards{display:grid;gap:10px}
+#ppa .permission-report-card{border:1px solid #cbd5e1;border-radius:9px;background:#fff;overflow:hidden;min-width:0}
+#ppa .permission-report-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:#eef3fa;border-bottom:1px solid #dbe3ef;color:#193964;font-size:13px}
+#ppa .permission-report-body{padding:12px;display:grid;gap:8px;min-width:0}
+#ppa .permission-editor .company-access-list{padding:6px;gap:4px;max-height:180px;background:#fff;border-color:#dbe3ef}
+#ppa .permission-editor .company-access-list label{font-size:12px;padding:6px;min-height:28px;line-height:1.4}
+#ppa .permission-editor .company-access-list label:first-child{border-bottom:0;grid-column:auto}
+#ppa .permission-editor .company-access-list label:first-child:has(+label){grid-column:1/-1;border-bottom:1px solid #e1e8f0}
+#ppa .permission-advanced{border-top:1px solid #e1e8f0;padding-top:8px;min-width:0}
+#ppa .permission-advanced summary{cursor:pointer;font-weight:650;color:#2154b5;font-size:13px;padding:4px 0}
+#ppa .permission-advanced .grid{display:flex;flex-wrap:wrap;gap:12px}
+#ppa .permission-advanced .grid label{display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0}
+#ppa .dialog .permission-editor .actions{position:static;padding:7px 0;margin:6px 0;border:0;justify-content:flex-start;gap:6px}
+#ppa .permission-editor .actions button{font-size:12px;min-height:30px;padding:5px 9px}
+#ppa .permission-column-scroll{overflow:auto;max-height:250px;border:1px solid #dbe3ef;border-radius:6px}
+#ppa .permission-column-scroll th,#ppa .permission-column-scroll td{font-size:12px;padding:7px 10px;min-width:65px;text-align:center}
+#ppa .permission-column-scroll th:first-child,#ppa .permission-column-scroll td:first-child{text-align:left;min-width:150px}
+#ppa .dialog:has(.permission-editor) #ppa-modal-form>.actions{position:sticky;bottom:0;margin-top:12px;padding:10px 0 0;background:white;z-index:4}
+@media(max-width:600px){#ppa .dialog:has(.permission-editor){padding:13px}#ppa .permission-report-list{grid-template-columns:1fr}#ppa .permission-editor .company-access-list{grid-template-columns:1fr}}
+
 </style>
 <div id="ppa">
  <header><div class="brand"><div class="mark" aria-hidden="true">✚</div><div><h1>PHARMA PRINT</h1><div class="kicker">Operations workspace</div></div></div><div class="top-right" id="ppa-top" hidden><span id="ppa-identity" class="muted"></span><button id="ppa-password">Change password</button><button id="ppa-logout">Sign out</button></div></header>
@@ -241,40 +273,31 @@ function granularNormalize(rule){const out={...granularBlank(),...(rule||{}),com
 function granularChecks(target,flags,onChange){const grid=node('div',undefined,'grid');for(const a of flags){const l=node('label'),c=node('input');c.type='checkbox';c.checked=target[a]===true;l.append(c,document.createTextNode(' '+a[0].toUpperCase()+a.slice(1)));grid.append(l);c.onchange=()=>{target[a]=c.checked;if(a!=='view'&&c.checked)target.view=true;if(a==='view'&&!c.checked)for(const b of flags)if(b!=='view')target[b]=false;onChange()}}return grid}
 async function granularRoleModal(role){try{
  const catalog=await rpc('pharma_granular_catalog');if(!catalog.length)throw Error('No datasets found');
- const wrap=node('div'),body=node('div');
- const rules=granularDict(),dirty=new Set();for(const d of catalog)rules[d.report_id]=granularNormalize(role.permissions?.__pharma_dataset_access?.[d.report_id]);
- const picker=node('details',undefined,'report-picker'),summary=node('summary'),list=node('div',undefined,'company-access-list');picker.append(summary,list);
- wrap.append(node('label','Select dataset (report ID)'),picker,node('p','Choose one or more reports. Configure allowed companies and columns separately for each selected report.','hint'));
- const editWrap=node('div',undefined,'field'),editLabel=node('label','Configure selected dataset'),report=select([]);report.id='ppa-report-config';editLabel.htmlFor=report.id;editWrap.append(editLabel,report);wrap.append(editWrap,body);
- function enabled(){return catalog.filter(d=>rules[d.report_id].view===true)}
- function setReport(d,on){const r=rules[d.report_id];if(on){r.view=true;}else{rules[d.report_id]=granularNormalize(null);for(const k of new Set([...Object.keys(r.companies),...d.companies]))rules[d.report_id].companies[k]=granularCompany();}dirty.add(d.report_id);}
- function refreshReports(preferred=report.value){const chosen=enabled();summary.textContent=chosen.length?chosen.length+' dataset'+(chosen.length===1?'':'s')+' selected — '+chosen.map(d=>d.report_id.trim()).join(', '):'Select datasets…';clear(list);
- const addCheck=(label,checked,change,mixed=false)=>{const l=node('label'),c=node('input');c.type='checkbox';c.checked=checked;c.indeterminate=mixed;c.onchange=()=>{change(c.checked);refreshReports()};l.append(c,document.createTextNode(label));list.append(l)};
- addCheck('Select all datasets',chosen.length===catalog.length,on=>catalog.forEach(d=>{if((rules[d.report_id].view===true)!==on)setReport(d,on)}),chosen.length>0&&chosen.length<catalog.length);
- for(const d of catalog)addCheck(d.report_id.trim(),rules[d.report_id].view===true,on=>setReport(d,on));
- clear(report);for(const d of chosen){const o=node('option',d.report_id.trim());o.value=d.report_id;report.append(o)}if(chosen.some(d=>d.report_id===preferred))report.value=preferred;editWrap.hidden=!chosen.length;draw();}
- function current(){return enabled().find(d=>d.report_id===report.value)}
- function draw(){clear(body);const d=current();if(!d){body.append(node('p','No datasets selected. Save to remove access to deselected reports.','hint'));return;}const r=rules[d.report_id];const mark=()=>{dirty.add(d.report_id);draw()};
- body.append(node('p','Only checked datasets appear in the user viewer. Select allowed companies and columns below.','hint'));
+ const wrap=node('div',undefined,'permission-editor'),list=node('div',undefined,'permission-report-list'),cards=node('div',undefined,'permission-report-cards');
+ const rules=granularDict(),dirty=new Set(),expanded=new Set();for(const d of catalog)rules[d.report_id]=granularNormalize(role.permissions?.__pharma_dataset_access?.[d.report_id]);
+ wrap.append(node('h3','1. Select datasets'),node('p','Checked reports appear in the user portal. Choose the allowed sources separately under each report.','permission-note'),list,node('h3','2. Assign access'),cards);
+ function setReport(d,on){const r=rules[d.report_id];if(on){r.view=true;}else{rules[d.report_id]=granularNormalize(null);for(const k of new Set([...Object.keys(r.companies),...d.companies]))rules[d.report_id].companies[k]=granularCompany();expanded.delete(d.report_id);}dirty.add(d.report_id);}
+ function draw(){clear(list);clear(cards);for(const d of catalog){const l=node('label',undefined,'permission-report-option'),c=node('input');c.type='checkbox';c.checked=rules[d.report_id].view===true;c.onchange=()=>{setReport(d,c.checked);draw()};l.append(c,node('span',d.report_id.trim()));list.append(l);if(c.checked){const card=node('section',undefined,'permission-report-card'),head=node('div',undefined,'permission-report-heading'),body=node('div',undefined,'permission-report-body');head.append(node('strong',d.report_id.trim()),pill('Selected'));card.append(head,body);cards.append(card);drawReport(d,body);}}if(!cards.children.length)cards.append(node('p','No datasets selected. Save to remove access.','permission-note'));}
+ function drawReport(d,body){clear(body);const r=rules[d.report_id];const mark=()=>{dirty.add(d.report_id);drawReport(d,body)};
  const companies=[...new Set(d.companies)];
  function setCompany(k,enabled){const c=r.companies[k]||(r.companies[k]=granularCompany());if(!enabled){for(const op of granularOps)c[op]=false; c.columns=granularDict();}else if(c.view!==true){c.view=true;for(const col of d.columns)c.columns[col]={view:true,edit:false};r.view=true;}}
  const selected=companies.filter(k=>r.companies[k]?.view===true);
- body.append(node('h3','Allowed companies / sources'),node('p','Checked companies are allowed. Uncheck every company this role must not see. Newly selected companies receive view access to all columns; adjust columns below.','hint'));
+ body.append(node('h3',companies.length===1?'Available source':'Allowed companies / sources')); if(companies.length===1)body.append(node('p','This report has one source in Supabase. Access applies to the entire source.','permission-note'));
  const companyBox=node('div',undefined,'company-access-list');
  function companyCheck(label,checked,change,mixed=false){const l=node('label'),c=node('input');c.type='checkbox';c.checked=checked;c.indeterminate=mixed;c.onchange=()=>{change(c.checked);mark()};l.append(c,document.createTextNode(label));companyBox.append(l);}
- companyCheck('Select all companies',companies.length>0&&selected.length===companies.length,v=>companies.forEach(k=>setCompany(k,v)),selected.length>0&&selected.length<companies.length);
+ if(companies.length>1)companyCheck('Select all companies',selected.length===companies.length,v=>companies.forEach(k=>setCompany(k,v)),selected.length>0&&selected.length<companies.length);
  for(const k of companies)companyCheck(k||'(Unspecified source)',selected.includes(k),v=>setCompany(k,v));
- body.append(companyBox,node('p',selected.length+' of '+companies.length+' companies allowed','hint'));
+ body.append(companyBox,node('p',selected.length+' of '+companies.length+' sources allowed','permission-note'));
  if(!selected.length){body.append(node('p','No company access assigned.','hint'));return;}
  const targets=selected.map(k=>r.companies[k]);
  function groupCheck(values,label,change){const c=node('input');c.type='checkbox';c.checked=values.every(Boolean);c.indeterminate=values.some(Boolean)&&!c.checked;c.setAttribute('aria-label',label);c.onchange=()=>{change(c.checked);mark()};return c}
  const grid=node('div',undefined,'grid');for(const a of granularOps.filter(a=>a!=='view')){const l=node('label'),c=groupCheck(targets.map(t=>t[a]===true),a+' selected companies',v=>{for(const t of targets){t[a]=v;if(v&&a!=='view')t.view=true;if(!v&&a==='view')for(const op of granularOps)t[op]=false}});l.append(c,document.createTextNode(' '+a[0].toUpperCase()+a.slice(1)));grid.append(l)}
- body.append(node('h3','Company permissions'),grid,node('h3','Column permissions'));
- body.append(node('p','Column changes apply to the checked companies only. Mixed permissions show a dash.','hint'));
- const actions=node('div',undefined,'actions');actions.append(btn('View all columns',()=>{for(const t of targets)for(const k of d.columns)t.columns[k]={view:true,edit:t.columns[k]?.edit===true};mark()}),btn('Edit all columns',()=>{for(const t of targets)for(const k of d.columns)t.columns[k]={view:true,edit:true};mark()}),btn('Clear columns',()=>{for(const t of targets)t.columns=granularDict();mark()}));body.append(actions);
- const rows=d.columns.map(k=>{const fs=targets.map(t=>t.columns[k]||(t.columns[k]={view:false,edit:false}));const v=groupCheck(fs.map(f=>f.view===true),'View '+k,x=>{for(const f of fs){f.view=x;if(!x)f.edit=false}}),e=groupCheck(fs.map(f=>f.edit===true),'Edit '+k,x=>{for(const f of fs){f.edit=x;if(x)f.view=true}});return [k.replace(/\n/g,' '),v,e]});body.append(table(['Column','View','Edit (configured)'],rows));
+ const advanced=node('details',undefined,'permission-advanced');advanced.open=expanded.has(d.report_id);advanced.ontoggle=()=>{if(!advanced.isConnected)return;if(advanced.open)expanded.add(d.report_id);else expanded.delete(d.report_id)};advanced.append(node('summary','Column & operation permissions'),node('h3','Company permissions (configured only)'),grid,node('h3','Column permissions'));body.append(advanced);
+ advanced.append(node('p','Applies to checked sources only. A dash indicates mixed access. The viewer is read-only.','permission-note'));
+ const actions=node('div',undefined,'actions');actions.append(btn('View all columns',()=>{for(const t of targets)for(const k of d.columns)t.columns[k]={view:true,edit:t.columns[k]?.edit===true};mark()}),btn('Edit all columns',()=>{for(const t of targets)for(const k of d.columns)t.columns[k]={view:true,edit:true};mark()}),btn('Clear columns',()=>{for(const t of targets)t.columns=granularDict();mark()}));advanced.append(actions);
+ const rows=d.columns.map(k=>{const fs=targets.map(t=>t.columns[k]||(t.columns[k]={view:false,edit:false}));const v=groupCheck(fs.map(f=>f.view===true),'View '+k,x=>{for(const f of fs){f.view=x;if(!x)f.edit=false}}),e=groupCheck(fs.map(f=>f.edit===true),'Edit '+k,x=>{for(const f of fs){f.edit=x;if(x)f.view=true}});return [k.replace(/\n/g,' '),v,e]});const scroll=node('div',undefined,'permission-column-scroll');scroll.append(table(['Column','View','Edit (configured)'],rows));advanced.append(scroll);
  }
- report.onchange=draw;refreshReports();modal('Dataset & column permissions — '+role.role_name,'Select datasets and configure companies for each. Unchecking a dataset removes its permissions on Save. Close discards unsaved changes.',wrap,async()=>{for(const d of catalog){const id=d.report_id,rule=rules[id];if(!dirty.has(id)&&rule.view===true)continue;if(rule.view!==true){for(const op of granularOps)rule[op]=false;for(const k of Object.keys(rule.companies))rule.companies[k]=granularCompany();}for(const k of new Set([...Object.keys(rule.companies),...d.companies])){const c=rule.companies[k];if(!d.companies.includes(k)||c?.view!==true)rule.companies[k]=granularCompany();}await rpc('pharma_granular_save',{p_role:role.role_key,p_report:id,p_rule:rule});}await openTab('roles')});$('modal-x').hidden=false;
+draw();modal('Dataset & column permissions — '+role.role_name,'Select reports and their sources below. Unchecking a report removes its access on Save. Close discards unsaved changes.',wrap,async()=>{for(const d of catalog){const id=d.report_id,rule=rules[id];if(!dirty.has(id)&&rule.view===true)continue;if(rule.view!==true){for(const op of granularOps)rule[op]=false;for(const k of Object.keys(rule.companies))rule.companies[k]=granularCompany();}for(const k of new Set([...Object.keys(rule.companies),...d.companies])){const c=rule.companies[k];if(!d.companies.includes(k)||c?.view!==true)rule.companies[k]=granularCompany();}await rpc('pharma_granular_save',{p_role:role.role_key,p_report:id,p_rule:rule});}await openTab('roles')});$('modal-x').hidden=false;
  }catch(e){reportError(e)}}
 async function granularAccessModal(){try{const catalog=await rpc('pharma_granular_catalog');if(!catalog.length)throw Error('No datasets found');const wrap=node('div'),report=field(wrap,'Dataset',select(catalog.map(d=>[d.report_id,d.report_id.trim()]))),search=field(wrap,'Search user, company or column',input()),filter=field(wrap,'Access',select([['all','All'],['yes','Can view'],['no','Cannot view']],'all')),body=node('div');wrap.append(body);let rows=[],seq=0;function draw(){clear(body);const q=norm(search.value);const found=rows.filter(x=>[x.full_name,x.email,x.company,x.column_name,x.role_key].some(v=>norm(v).includes(q))&&(filter.value==='all'||(filter.value==='yes'?x.can_view:!x.can_view)));body.append(node('p',found.length+' permission rows · '+new Set(found.filter(x=>x.can_view).map(x=>x.user_id)).size+' users with visible fields','hint'));body.append(table(['User','Role','Company','Column','View','Edit configured'],found.map(x=>[x.full_name+' / '+x.email,x.role_key,x.company||'(Unspecified)',x.column_name,pill(x.can_view?'Allowed':'Denied',x.can_view?'':'off'),pill(x.configured_edit?'Yes':'No',x.configured_edit?'':'off')])))}async function load(){const id=++seq;clear(body);body.append(node('p','Loading…'));try{const data=await rpc('pharma_granular_user_access',{p_report:report.value});if(id!==seq)return;rows=data||[];draw()}catch(e){if(id===seq){clear(body);body.append(node('p',e.message))}}}search.oninput=draw;filter.onchange=draw;report.onchange=load;modal('View User Access','Effective read permissions; configured edits are not yet enabled.',wrap,null);await load()}catch(e){reportError(e)}}
 // Resolve rejected-cylinder company names from the original cylinder number.
