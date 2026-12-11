@@ -127,29 +127,20 @@
 <script>
 (()=>{'use strict';
 const URL='https://zdnfhwmdqmtqbjpizmcc.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkbmZod21kcW10cWJqcGl6bWNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1NzQwNjgsImV4cCI6MjA5OTE1MDA2OH0.4mDp3e242UZA6ZbBHjEgWZoJpGyaIBQf2EASVGcazcE';
-// Persist Supabase sessions using a stable storage key; never store passwords.
-const SESSION_KEY='pharma-print-role-portal-v1';
+// Independent authentication per browser tab. Never read shared localStorage.
 const memoryStorage=new Map();
-function usableStorage(name){try{const s=window[name],k='ppa-storage-test';s.setItem(k,'1');s.removeItem(k);return s}catch{return null}}
-const persistentStorage=usableStorage('localStorage'), tabStorage=usableStorage('sessionStorage');
+function usableTabStorage(){try{const s=window.sessionStorage,k='ppa-tab-storage-test';s.setItem(k,'1');s.removeItem(k);return s}catch{return null}}
+const tabStorage=usableTabStorage();
+const TAB_ID_KEY='pharma-print-independent-tab-id-v2';
+function newTabId(){return crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
+let tabId=newTabId();
+if(tabStorage){try{tabId=tabStorage.getItem(TAB_ID_KEY)||tabId;tabStorage.setItem(TAB_ID_KEY,tabId)}catch{}}
+// A distinct key also isolates Supabase's cross-tab authentication broadcasts.
+const SESSION_KEY='pharma-print-tab-v2-'+tabId;
 const sessionStorageAdapter={
- getItem(k){
-  for(const s of [persistentStorage,tabStorage]){
-   if(!s)continue;
-   try{const value=s.getItem(k);if(value!==null)return value}catch{}
-  }
-  return (!persistentStorage&&!tabStorage)?(memoryStorage.get(k)??null):null;
- },
- setItem(k,v){
-  let saved=false;
-  // Prefer localStorage; use sessionStorage only when the persistent write fails.
-  for(const s of [persistentStorage,tabStorage]){
-   if(!s)continue;
-   try{if(!saved){s.setItem(k,v);saved=true}else{s.removeItem(k)}}catch{try{s.removeItem(k)}catch{}}
-  }
-  if(!saved){if(persistentStorage||tabStorage)throw Error('Unable to save your login session in browser storage.');memoryStorage.set(k,v)}else memoryStorage.delete(k);
- },
- removeItem(k){memoryStorage.delete(k);for(const s of [persistentStorage,tabStorage]){try{s?.removeItem(k)}catch{}}}
+ getItem(k){if(tabStorage)return tabStorage.getItem(k);return memoryStorage.get(k)??null;},
+ setItem(k,v){if(tabStorage)tabStorage.setItem(k,v);else memoryStorage.set(k,v);},
+ removeItem(k){if(tabStorage)tabStorage.removeItem(k);memoryStorage.delete(k);}
 };
 const db=window.supabase.createClient(URL,KEY,{db:{schema:'pharma_print'},auth:{storage:sessionStorageAdapter,storageKey:SESSION_KEY,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById('ppa-'+id);
@@ -157,7 +148,7 @@ const $=id=>document.getElementById('ppa-'+id);
 function pageKey(){return SESSION_KEY+'-page-'+state.profile?.user_id;}
 function savedPage(){try{return sessionStorageAdapter.getItem(pageKey())}catch{return null}}
 function rememberPage(tab){try{sessionStorageAdapter.setItem(pageKey(),tab)}catch{}}
-function storageWarning(){if(!persistentStorage&&!tabStorage)notice('Browser storage is blocked in this Google Sites embed. To keep your login after reload, host this HTML at a stable HTTPS URL and embed that URL instead.',true);}
+function storageWarning(){if(!tabStorage)notice('Tab storage is unavailable. This login is isolated but cannot survive a reload. Open the portal directly at its stable HTTPS address.',true);}
 
 const builtinModules={}; let modules={...builtinModules}; const operations=['view','add','edit','delete'];
 const state={profile:null,tab:null,roles:[],users:[],registered:[],rows:[],page:1,search:'',company:'',busy:false,serial:0};
