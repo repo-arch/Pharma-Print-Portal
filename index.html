@@ -1,4 +1,4 @@
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 #ppa{--ink:#17344a;--muted:#667f8c;--teal:#087e83;--deep:#075861;--line:#dbe7e9;--light:#f2f7f7;font:14px/1.5 'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--light);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-height:720px}#ppa *{box-sizing:border-box}#ppa [hidden]{display:none!important}#ppa button,#ppa input,#ppa select,#ppa textarea{font:inherit}#ppa button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:9px 14px;background:white;color:var(--ink);font-weight:600}#ppa button:hover{background:#e7f4f3}#ppa button:disabled{opacity:.5;cursor:not-allowed}#ppa .primary{background:var(--teal);border-color:var(--teal);color:white}#ppa .primary:hover{background:var(--deep)}#ppa .danger{color:#a63030;border-color:#f1c7c7}#ppa h1,#ppa h2,#ppa h3,#ppa p{margin:0}#ppa h1{font-size:19px;letter-spacing:.3px}#ppa h2{font-size:24px;line-height:1.2}#ppa h3{font-size:16px}#ppa small,#ppa .muted{color:var(--muted);font-size:12px}#ppa header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:white;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}#ppa .brand{display:flex;gap:12px;align-items:center}#ppa .mark{width:40px;height:40px;display:grid;place-items:center;background:var(--deep);color:white;border-radius:12px;font-size:23px;font-weight:700}#ppa .kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--teal);font-weight:700}#ppa .login{min-height:660px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}#ppa .login-banner{background:linear-gradient(145deg,#075861,#129497);color:white;padding:60px 45px;display:flex;flex-direction:column;justify-content:center;gap:20px}#ppa .login-banner h2{font-size:36px;max-width:420px}#ppa .login-banner p{color:#d8f3f0;max-width:400px}#ppa .login-form{padding:48px;align-self:center;max-width:520px;width:100%;margin:auto}#ppa label{font-size:12px;font-weight:650;display:block;margin-bottom:6px}#ppa input:not([type=checkbox]),#ppa select,#ppa textarea{border:1px solid #cbdcde;border-radius:8px;padding:10px 12px;background:white;color:var(--ink);width:100%;min-width:0}#ppa input:focus,#ppa select:focus,#ppa textarea:focus{outline:2px solid #9ed7d4;outline-offset:1px}#ppa input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}#ppa .field{margin:0 0 15px}#ppa .shell{display:grid;grid-template-columns:230px minmax(0,1fr);height:820px;max-height:90vh;min-height:570px;overflow:hidden}#ppa aside{background:#eaf2f3;padding:24px 15px;border-right:1px solid var(--line);overflow:auto}#ppa aside .kicker{padding:0 12px 13px}#ppa nav{display:grid;gap:6px}#ppa nav button{text-align:left;background:transparent;border:0;padding:12px 14px;display:flex;gap:10px;align-items:center}#ppa nav button.active{background:#d0e8e7;color:#075861;border-left:3px solid var(--teal)}#ppa .profile{margin-top:28px;border-top:1px solid var(--line);padding:18px 12px;overflow-wrap:anywhere}#ppa main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:24px;gap:15px;overflow:hidden}#ppa .pagehead,#ppa .toolbar,#ppa .actions,#ppa .pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}#ppa .toolbar{justify-content:flex-start}#ppa .toolbar input,#ppa .toolbar select{width:auto;flex:1;min-width:145px}#ppa .pane{border:1px solid var(--line);border-radius:12px;background:white;min-height:0;overflow:auto;flex:1}#ppa table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}#ppa th{position:sticky;top:0;z-index:1;background:#e8f2f3;text-align:left;color:#32535e;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:13px 14px;border-bottom:1px solid var(--line)}#ppa td{padding:12px 14px;border-bottom:1px solid #edf2f3;vertical-align:middle;max-width:360px;overflow-wrap:anywhere}#ppa tr:hover td{background:#f8fcfc}#ppa .pill{display:inline-block;font-size:11px;border-radius:20px;padding:4px 10px;background:#e3f4ee;color:#17614d;font-weight:600;white-space:nowrap}#ppa .pill.off{background:#fce9e6;color:#a23c31}#ppa .pill.neutral{background:#edf1f4;color:#49616d}#ppa .pager{font-size:12px;color:var(--muted)}#ppa .notice{margin:12px 24px;padding:12px 15px;border:1px solid #a9d7d2;background:#e5f7f3;border-radius:8px;color:#11645e;white-space:pre-wrap}#ppa .notice.error{background:#fff0ed;border-color:#e8bab2;color:#9b3025}#ppa .overlay{position:fixed;inset:0;background:#14333c80;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}#ppa .dialog{width:min(760px,100%);max-height:90vh;overflow:auto;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 65px #092e3a30;padding:24px}#ppa .dialog h2{font-size:21px;margin-bottom:8px}#ppa .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#ppa .full{grid-column:1/-1}#ppa .dialog .actions{margin-top:15px;justify-content:flex-end}#ppa .empty{padding:36px;text-align:center;color:var(--muted)}#ppa .email-combo{display:flex;align-items:center;gap:0}#ppa .email-combo input{border-radius:8px 0 0 8px}#ppa .email-combo span{padding:11px;background:#eef5f5;border:1px solid #cbdcde;border-left:0;border-radius:0 8px 8px 0;font-size:12px;white-space:nowrap}#ppa .hint{font-size:12px;color:var(--muted);margin:8px 0 18px}#ppa .permission-table td,#ppa .permission-table th{text-align:center}#ppa .permission-table td:first-child,#ppa .permission-table th:first-child{text-align:left}#ppa .permission-table th{position:static}#ppa .top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#ppa .compact{padding:6px 10px;font-size:12px}#ppa .label-line{display:block;font-weight:600}#ppa .login-form .primary{width:100%;margin-top:8px}@media(max-width:760px){#ppa .login{grid-template-columns:1fr;min-height:0}#ppa .login-banner{padding:26px}#ppa .login-banner h2{font-size:25px}#ppa .login-form{padding:26px}#ppa .shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:820px;max-height:none}#ppa aside{padding:10px;border-right:0;border-bottom:1px solid var(--line)}#ppa nav{display:flex;overflow:auto}#ppa nav button{white-space:nowrap;padding:8px}#ppa aside .kicker,#ppa .profile{display:none}#ppa main{padding:14px}#ppa .grid{grid-template-columns:1fr}#ppa .full{grid-column:auto}#ppa header{padding:14px}#ppa .notice{margin:8px 14px}#ppa .dialog{padding:16px}}
@@ -143,6 +143,83 @@
 #ppa .individual-cylinder-row strong{font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
 #ppa .individual-cylinder-row .field{margin:0}#ppa .individual-cylinder-row select,#ppa .individual-cylinder-row input{min-height:36px;padding:7px 10px}
 @media(max-width:650px){#ppa .individual-cylinder-row{grid-template-columns:minmax(0,1fr);gap:7px}#ppa .individual-cylinder-row strong{text-align:left}}
+
+
+/* ===== Clean Dataset Viewer Refresh ===== */
+#ppa .pagehead{border-radius:14px!important;padding:16px 18px!important;box-shadow:0 8px 24px rgba(23,43,69,.05)}
+#ppa .pagehead h2{font-size:18px!important;font-weight:800;letter-spacing:-.02em}
+#ppa .pagehead p{font-size:13px!important;color:#5c6f86}
+#ppa #ppa-page-actions button{border-radius:10px!important;min-height:36px!important;padding:7px 14px!important}
+
+#ppa #ppa-dataset-controls{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:12px;padding:14px!important;border:1px solid #dbe4ef;border-radius:14px;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);box-shadow:0 10px 24px rgba(23,43,69,.04)}
+#ppa #ppa-dataset-controls>.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ppa #ppa-dataset-controls>.actions button{height:38px!important;border-radius:11px!important;padding:8px 14px!important;background:#f7faff;border:1px solid #d6e0ee;color:#23446e;font-weight:700;box-shadow:none}
+#ppa #ppa-dataset-controls>.actions button.primary{background:linear-gradient(135deg,#2b62c9,#244fa8)!important;border-color:#2b62c9!important;color:#fff!important;box-shadow:0 8px 18px rgba(43,98,201,.16)}
+#ppa #ppa-dataset-controls>.viewer-filters{display:grid!important;grid-template-columns:minmax(180px,220px) minmax(180px,220px) minmax(260px,1fr);gap:10px;align-items:center;min-width:0;justify-self:stretch}
+#ppa #ppa-dataset-controls>.viewer-filters>*{min-width:0}
+#ppa #ppa-dataset-controls>.viewer-filters select,
+#ppa #ppa-dataset-controls>.viewer-filters input,
+#ppa #ppa-dataset-controls .viewer-company-picker summary,
+#ppa #ppa-dataset-controls>input{height:40px!important;min-height:40px!important;border-radius:11px!important;border:1px solid #d4deeb!important;background:#fff!important;padding:0 12px!important;font-size:13px!important;color:#17304f;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+#ppa #ppa-dataset-controls>input{grid-column:3; width:100%!important; max-width:none!important}
+#ppa #ppa-dataset-controls .viewer-company-picker{width:100%!important;min-width:0!important}
+#ppa #ppa-dataset-controls .viewer-company-picker summary{display:flex;align-items:center;justify-content:space-between;font-weight:650}
+#ppa #ppa-dataset-controls .viewer-company-picker summary:after{content:'▾';font-size:12px;color:#5d7291}
+#ppa .viewer-company-picker .company-access-list{top:calc(100% + 8px)!important;min-width:280px!important;max-width:360px!important;padding:12px!important;border:1px solid #d7e1ef!important;border-radius:14px!important;background:#fff!important;box-shadow:0 18px 40px rgba(23,43,69,.12)!important;gap:8px!important}
+#ppa .viewer-company-picker .company-access-list label{padding:8px 10px!important;border:1px solid #e6edf6;border-radius:10px;background:#f8fbff;font-size:13px!important;line-height:1.35}
+#ppa .viewer-company-picker .company-access-list label:first-child{background:#eef4ff;border-color:#cdddff;font-weight:700}
+#ppa .viewer-company-picker .company-access-list label:has(input:checked){background:#edf3ff!important;border-color:#9eb9ef!important;color:#214d9b!important}
+#ppa .viewer-company-picker input{accent-color:#2b62c9}
+
+#ppa .pane{border-radius:14px!important;border:1px solid #dbe4ef!important;background:#fff;box-shadow:0 10px 24px rgba(23,43,69,.04)}
+#ppa table{font-size:13px!important}
+#ppa th{background:#244a7f!important;color:#fff!important;font-size:12px!important;letter-spacing:.02em;padding:14px 16px!important;border-bottom:0!important}
+#ppa thead th:first-child{border-top-left-radius:12px}#ppa thead th:last-child{border-top-right-radius:12px}
+#ppa td{padding:14px 16px!important;border-bottom:1px solid #e8eef6!important;color:#17304f}
+#ppa tbody tr:nth-child(even) td{background:#f8fbff}
+#ppa tbody tr:hover td{background:#eef4ff!important}
+#ppa .sort-head{font-weight:700}
+#ppa .cylinder-status{font-weight:800!important}
+#ppa .cylinder-status.available{color:#16803c!important}
+#ppa .cylinder-status.rejected{color:#c53030!important}
+#ppa .actions .compact{border-radius:9px!important;padding:6px 11px!important;font-size:12px!important}
+#ppa .pager{padding-top:10px;color:#60758d}
+
+@media (max-width:1080px){
+  #ppa #ppa-dataset-controls{grid-template-columns:1fr!important}
+  #ppa #ppa-dataset-controls>.viewer-filters{grid-template-columns:1fr 1fr 1fr!important}
+  #ppa #ppa-dataset-controls>input{grid-column:auto}
+}
+@media (max-width:760px){
+  #ppa #ppa-dataset-controls{padding:12px!important;gap:10px}
+  #ppa #ppa-dataset-controls>.viewer-filters{grid-template-columns:1fr!important}
+  #ppa #ppa-dataset-controls>.actions{width:100%}
+  #ppa #ppa-dataset-controls>.actions button{flex:1 1 auto}
+  #ppa .viewer-company-picker .company-access-list{min-width:100%!important;max-width:none!important;left:0;right:0}
+}
+
+
+/* Company filter: compact single-column checklist, scoped to Dataset Viewer. */
+#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list {
+ display:flex!important; flex-direction:column; align-items:stretch; gap:2px!important;
+ width:290px; min-width:0!important; max-width:calc(100vw - 40px)!important;
+ max-height:330px; overflow-y:auto; overflow-x:hidden; padding:6px!important;
+ border:1px solid #d6e0ed!important; border-radius:10px!important;
+ background:#fff!important; box-shadow:0 10px 28px #17243b20!important;
+}
+#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list label {
+ width:100%; min-height:36px; display:flex; align-items:center; gap:10px;
+ margin:0; padding:8px 10px!important; border:0!important; border-radius:5px;
+ background:transparent!important; color:#243750!important; font-weight:500;
+ font-size:13px!important; line-height:1.4; white-space:normal; overflow-wrap:normal; word-break:normal;
+}
+#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list label:has(input:checked){background:#f1f5fc!important;color:#2154b5!important;}
+#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list label:hover{background:#e8effa!important;}
+#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list label:first-child{border-bottom:1px solid #e0e7f0!important;border-radius:5px 5px 0 0;padding-bottom:10px!important;margin-bottom:3px;font-weight:700;}
+#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list input[type=checkbox]{width:16px!important;height:16px!important;min-height:0!important;flex:0 0 16px;margin:0!important;padding:0!important;accent-color:#2154b5;}
+#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list .hint{padding:8px;margin:0;}
+@media(max-width:540px){#ppa #ppa-dataset-controls .viewer-company-picker .company-access-list{width:min(290px,calc(100vw - 40px));right:auto;}}
+
 </style>
 <div id="ppa">
  <header><div class="brand"><div class="mark" aria-hidden="true">✚</div><div><h1>PHARMA PRINT</h1><div class="kicker">Operations workspace</div></div></div><div class="top-right" id="ppa-top" hidden><span id="ppa-identity" class="muted"></span><button id="ppa-password">Change password</button><button id="ppa-logout">Sign out</button></div></header>
@@ -478,3 +555,4 @@ restoreSession();
 })();
 </script>
 
+</body></html>
